@@ -6,7 +6,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import DeleteListingButton from './DeleteListingButton'
 import ComponentListing from '@/types/ComponentListing'
-import Listing from '@/types/Listing'
 const UserListingCard: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
   const {
     id,
@@ -15,7 +14,7 @@ const UserListingCard: FunctionComponent<ComponentListing> = ({listing}): ReactE
     city,
     state,
     imageUrls
-  }: Listing = listing
+  } = listing
   return (
     <div className='mb-10'>
       <Link href={`/listings/${id}`}>

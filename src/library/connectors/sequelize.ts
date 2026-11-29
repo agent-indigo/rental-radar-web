@@ -1,6 +1,6 @@
 import {Sequelize} from 'sequelize'
 import pg from 'pg'
-const sequelize: Sequelize = new Sequelize({
+const sequelize = new Sequelize({
   database: process.env.SQL_DB_NAME ?? 'RentalRadar',
   username: process.env.SQL_DB_USER ?? 'postgres',
   password: process.env.SQL_DB_PW ?? '',

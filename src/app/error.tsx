@@ -13,7 +13,7 @@ const ErrorPage: FunctionComponent<ErrorPageProps> = ({
   const {
     message,
     stack
-  }: Error = error
+  } = error
   return (
     <section className='bg-blue-50 min-h-screen grow'>
       <div className='container m-auto max-w-2xl py-24'>

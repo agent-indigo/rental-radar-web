@@ -16,13 +16,12 @@ import {
   EmailIcon
 } from 'react-share'
 import ComponentListing from '@/types/ComponentListing'
-import Listing from '@/types/Listing'
 const ShareButtons: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
   const {
     id,
     title,
     type
-  }: Listing = listing
+  } = listing
   const url: string = `${process.env.NEXT_PUBLIC_DOMAIN}/listings/${id}`
   return (
     <>

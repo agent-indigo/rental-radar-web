@@ -4,8 +4,6 @@ import {
 } from 'react'
 import Link from 'next/link'
 import {headers} from 'next/headers'
-import {Model} from 'sequelize'
-import {UserWithRole} from 'better-auth/plugins'
 import ListingCard from '@/components/ListingCard'
 import authentication from '@/connectors/authentication'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
@@ -13,22 +11,20 @@ import listingSqlModel from '@/models/listingSqlModel'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import Listing from '@/types/Listing'
-import Amenity from '@/types/Amenity'
-import ImageUrl from '@/types/ImageUrl'
 const HomePageListings: FunctionComponent = async (): Promise<ReactElement> => {
   await connectToSqlDb()
-  const listings: Listing[] = await listingSqlModel.findAll({
+  const listings = await listingSqlModel.findAll({
     order: [[
       'createdAt',
       'DESC'
     ]],
     limit: 3
-  }).then((listings: Model<Listing>[]): Promise<Listing[]> => Promise.all(listings.map(async (listing: Model<Listing>): Promise<Listing> => {
-      const id: string | undefined = listing.getDataValue('id')
+  }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
+      const id = listing.getDataValue('id')
       const {
         name,
         email
-      }: UserWithRole = await authentication.api.getUser({
+      } = await authentication.api.getUser({
         query: {
           id: listing.getDataValue('ownerId')
         },
@@ -42,12 +38,12 @@ const HomePageListings: FunctionComponent = async (): Promise<ReactElement> => {
           where: {
             listingId: id
           }
-        }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+        }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
         imageUrls: await imageUrlSqlModel.findAll({
           where: {
             listingId: id
           }
-        }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+        }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
       }
     })))
   return (
@@ -62,7 +58,7 @@ const HomePageListings: FunctionComponent = async (): Promise<ReactElement> => {
               <p>
                 No listings currently available.
               </p>
-            ) : listings.map((listing: Listing): ReactElement => (
+            ) : listings.map((listing): ReactElement => (
               <ListingCard
                 key={listing.id}
                 listing={listing}

@@ -5,7 +5,7 @@ import {
   ReactElement
 } from 'react'
 const UnreadInquiriesCountDisplay: FunctionComponent<Id> = async ({id}): Promise<ReactElement | null> => {
-  const unreadInquiriesCount: number = await inquirySqlModel.count({
+  const unreadInquiriesCount = await inquirySqlModel.count({
     where: {
       recipientId: id,
       isRead: false

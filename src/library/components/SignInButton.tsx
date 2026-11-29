@@ -1,14 +1,13 @@
 'use client'
 import {
   FunctionComponent,
-  MouseEvent,
   ReactElement
 } from 'react'
 import {FaGoogle} from 'react-icons/fa'
 import authenticationClient from '@/utilities/authenticationClient'
 const SignInButton: FunctionComponent = (): ReactElement => (
   <button
-    onClick={async (event: MouseEvent): Promise<void> => {
+    onClick={async (event): Promise<void> => {
       event.preventDefault()
       await authenticationClient.signIn.social({
         provider: 'google'

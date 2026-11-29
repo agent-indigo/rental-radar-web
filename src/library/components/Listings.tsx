@@ -5,7 +5,6 @@ import {
 import ListingCard from '@/components/ListingCard'
 import Paginator from '@/components/Paginator'
 import ListingsComponentProps from '@/types/ListingsComponentProps'
-import Listing from '@/types/Listing'
 const Listings: FunctionComponent<ListingsComponentProps> = ({
   listings,
   page = 1,
@@ -20,7 +19,7 @@ const Listings: FunctionComponent<ListingsComponentProps> = ({
         </p>
       ) : (
         <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
-          {listings.map((listing: Listing): ReactElement => (
+          {listings.map((listing): ReactElement => (
             <ListingCard
               key={listing.id}
               listing={listing}

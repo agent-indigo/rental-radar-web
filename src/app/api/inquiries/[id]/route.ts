@@ -6,19 +6,13 @@ import success200response from '@/httpResponses/success200response'
 import success204response from '@/httpResponses/success204response'
 import inquirySqlModel from '@/models/inquirySqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
-import Id from '@/types/Id'
-import Inquiry from '@/types/Inquiry'
-import Listing from '@/types/Listing'
 import RequestParams from '@/types/RequestParams'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
-import {User} from 'better-auth'
-import {UserWithRole} from 'better-auth/plugins'
 import {revalidatePath} from 'next/cache'
 import {
   NextRequest,
   NextResponse
 } from 'next/server'
-import {Model} from 'sequelize'
 export const PATCH = async (
   request: NextRequest,
   {params}: RequestParams
@@ -28,18 +22,18 @@ export const PATCH = async (
       headers: request.headers
     })
     if (session) {
-      const {id: inquiryId}: Id = await params
+      const {id: inquiryId} = await params
       await connectToSqlDb()
-      const inquiry: Model<Inquiry> | null = await inquirySqlModel.findByPk(inquiryId)
+      const inquiry = await inquirySqlModel.findByPk(inquiryId)
       if (inquiry) {
-        const listing: Model<Listing> | null = await listingSqlModel.findByPk(inquiry.getDataValue('listingId'))
+        const listing = await listingSqlModel.findByPk(inquiry.getDataValue('listingId'))
         if (listing) {
-          const {id: userId}: User = session.user
+          const {id: userId} = session.user
           if (inquiry.getDataValue('recipientId') === userId) {
             const {
               name: senderName,
               email: senderEmail
-            }: UserWithRole = await authentication.api.getUser({
+            } = await authentication.api.getUser({
               query: {
                 id: inquiry.getDataValue('senderId')
               },
@@ -85,12 +79,12 @@ export const DELETE = async (
       headers: request.headers
     })
     if (session) {
-      const {id: inquiryID}: Id = await params
-      const inquiry: Model<Inquiry> | null = await inquirySqlModel.findByPk(inquiryID)
+      const {id: inquiryID} = await params
+      const inquiry = await inquirySqlModel.findByPk(inquiryID)
       if (inquiry) {
-        const listing: Model<Listing> | null = await listingSqlModel.findByPk(inquiry.getDataValue('listingId'))
+        const listing = await listingSqlModel.findByPk(inquiry.getDataValue('listingId'))
         if (listing) {
-          const {id: userId}: User = session.user
+          const {id: userId} = session.user
           if (inquiry.getDataValue('recipientId') === userId) {
             await inquiry.destroy()
             revalidatePath(

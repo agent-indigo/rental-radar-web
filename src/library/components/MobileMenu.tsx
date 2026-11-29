@@ -5,12 +5,11 @@ import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 import {
   FunctionComponent,
-  MouseEvent,
   ReactElement,
   useState
 } from 'react'
 const MobileMenu: FunctionComponent<NavMenuProps> = ({userIsSignedIn}): ReactElement => {
-  const pathname: string = usePathname()
+  const pathname = usePathname()
   const [
     mobileMenuIsOpen,
     setMobileMenuIsOpen
@@ -23,9 +22,9 @@ const MobileMenu: FunctionComponent<NavMenuProps> = ({userIsSignedIn}): ReactEle
         className='relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white'
         aria-controls='mobile-menu'
         aria-expanded='false'
-        onClick={(event: MouseEvent): void => {
+        onClick={(event): void => {
           event.preventDefault()
-          setMobileMenuIsOpen((previousValue: boolean): boolean => !previousValue)}
+          setMobileMenuIsOpen((previousValue): boolean => !previousValue)}
         }
       >
         <span className='absolute -inset-0.5'/>

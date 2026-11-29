@@ -13,9 +13,8 @@ import {LatLngLiteral} from '@googlemaps/google-maps-services-js'
 import Spinner from '@/components/Spinner'
 import ComponentListing from '@/types/ComponentListing'
 import {useGeolocateListingQuery} from '@/redux/slices/listingsApiSlice'
-import Listing from '@/types/Listing'
 const ListingMap: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
-  const {id}: Listing = listing
+  const {id} = listing
   const {
     data,
     isFetching,

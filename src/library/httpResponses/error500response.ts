@@ -3,7 +3,7 @@ const error500response = (error: Error): NextResponse => {
   const {
     message,
     stack
-  }: Error = error
+  } = error
   return new NextResponse(
     JSON.stringify({
       message,

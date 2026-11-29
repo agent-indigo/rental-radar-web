@@ -10,9 +10,9 @@ const Paginator: FunctionComponent<PaginatorProps> = ({
   total = 0,
   fromSearch = false
 }): ReactElement => {
-  const current: number = parseInt(page.toString())
+  const current = parseInt(page.toString())
   const destination: string = fromSearch ? '/listings/search?page=' : '/listings?page='
-  const pages: number = Math.ceil(total / size)
+  const pages = Math.ceil(total / size)
   return (
     <section className='container mx-auto flex justify-center items-center my-8'>
       {page > 1 && (

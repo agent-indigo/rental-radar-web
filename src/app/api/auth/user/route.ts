@@ -3,7 +3,6 @@ import error401response from '@/httpResponses/error401response'
 import error500response from '@/httpResponses/error500response'
 import success200response from '@/httpResponses/success200response'
 import inquirySqlModel from '@/models/inquirySqlModel'
-import {User} from 'better-auth'
 import {
   NextRequest,
   NextResponse
@@ -17,7 +16,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
       const {
         id: recipientId,
         image: imageUrl
-      }: User = session.user
+      } = session.user
       return success200response({
         imageUrl,
         unreadInquiriesCount: await inquirySqlModel.count({

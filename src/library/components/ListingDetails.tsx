@@ -12,7 +12,6 @@ import {
 } from 'react-icons/fa'
 import ListingMap from '@/components/ListingMap'
 import ComponentListing from '@/types/ComponentListing'
-import Listing from '@/types/Listing'
 const ListingDetails: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
   const {
     title,
@@ -29,7 +28,7 @@ const ListingDetails: FunctionComponent<ComponentListing> = ({listing}): ReactEl
     zip,
     description,
     amenities
-  }: Listing = listing
+  } = listing
   return (
     <section>
       <div className='bg-white p-6 rounded-lg shadow-md text-center md:text-left'>
@@ -117,7 +116,7 @@ const ListingDetails: FunctionComponent<ComponentListing> = ({listing}): ReactEl
           Amenities
         </h3>
         <ul className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 list-none space-y-2'>
-          {amenities!.map((amenity: string): ReactElement => (
+          {amenities!.map((amenity): ReactElement => (
             <li key={amenity}>
               <FaCheck className='inline-block text-green-600 mr-2'/>
               {amenity}

@@ -3,29 +3,25 @@ import {
   ReactElement
 } from 'react'
 import {headers} from 'next/headers'
-import {Model} from 'sequelize'
-import {UserWithRole} from 'better-auth/plugins'
 import FeaturedListingCard from '@/components/FeaturedListingCard'
 import authentication from '@/connectors/authentication'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
 import listingSqlModel from '@/models/listingSqlModel'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
-import Amenity from '@/types/Amenity'
 import Listing from '@/types/Listing'
-import ImageUrl from '@/types/ImageUrl'
 const FeaturedListings: FunctionComponent = async (): Promise<ReactElement | null> => {
   await connectToSqlDb()
-  const listings: Listing[] = await listingSqlModel.findAll({
+  const listings = await listingSqlModel.findAll({
     where: {
       isFeatured: true
     }
-  }).then((listings: Model<Listing>[]): Promise<Listing[]> => Promise.all(listings.map(async (listing: Model<Listing>): Promise<Listing> => {
-    const id: string | undefined = listing.getDataValue('id')
+  }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
+    const id = listing.getDataValue('id')
     const {
       name,
       email
-    }: UserWithRole = await authentication.api.getUser({
+    } = await authentication.api.getUser({
       query: {
         id: listing.getDataValue('ownerId')
       },
@@ -39,12 +35,12 @@ const FeaturedListings: FunctionComponent = async (): Promise<ReactElement | nul
         where: {
           listingId: id
         }
-      }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+      }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
       imageUrls: await imageUrlSqlModel.findAll({
         where: {
           listingId: id
         }
-      }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+      }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
     }
   })))
   return listings.length > 0 ? (
@@ -58,7 +54,7 @@ const FeaturedListings: FunctionComponent = async (): Promise<ReactElement | nul
             <p>
               No listings are currently designated as featured.
             </p>
-          ) : listings.map((listing: Listing): ReactElement => (
+          ) : listings.map((listing): ReactElement => (
             <FeaturedListingCard
               key={listing.id}
               listing={listing}

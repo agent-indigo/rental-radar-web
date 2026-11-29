@@ -4,15 +4,12 @@ import {
   ChangeEventHandler,
   FunctionComponent,
   ReactElement,
-  SubmitEvent,
   useState
 } from 'react'
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {useRouter} from 'next/navigation'
-import FormInput from '@/types/FormInput'
 import ListingSearchParams from '@/types/ListingSearchParams'
 const SearchListingsForm: FunctionComponent = (): ReactElement => {
-  const router: AppRouterInstance = useRouter()
+  const router = useRouter()
   const [
     params,
     setParams
@@ -22,14 +19,14 @@ const SearchListingsForm: FunctionComponent = (): ReactElement => {
   const {
     keywords,
     type
-  }: ListingSearchParams = params
+  } = params
   const handleChange: ChangeEventHandler = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>): void => {
     event.preventDefault()
     const {
       name,
       value
-    }: FormInput = event.target
-    setParams((previousValues: ListingSearchParams): ListingSearchParams => ({
+    } = event.target
+    setParams((previousValues): ListingSearchParams => ({
       ...previousValues, [
         name
       ]: value
@@ -37,7 +34,7 @@ const SearchListingsForm: FunctionComponent = (): ReactElement => {
   }
   return (
     <form
-      onSubmit={(event: SubmitEvent): void => {
+      onSubmit={(event): void => {
         event.preventDefault()
         router.push(`/listings/search?keywords=${keywords}&type=${type}&page=1`)
       }}

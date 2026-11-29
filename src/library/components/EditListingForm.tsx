@@ -7,14 +7,13 @@ import {
   useState
 } from 'react'
 import {useRouter} from 'next/navigation'
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import {toast} from 'react-toastify'
 import SubmitButton from '@/components/SubmitButton'
 import {useEditListingMutation} from '@/redux/slices/listingsApiSlice'
 import ComponentListing from '@/types/ComponentListing'
 import Listing from '@/types/Listing'
 const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
-  const {id}: Listing = listing
+  const {id} = listing
   const [
     title,
     setTitle
@@ -75,14 +74,14 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
     ownerPhone,
     setOwnerPhone
   ] = useState<string | undefined>(listing.ownerPhone)
-  const router: AppRouterInstance = useRouter()
+  const router = useRouter()
   const [editListing] = useEditListingMutation()
   const handleCheckbox: ChangeEventHandler = (event: ChangeEvent<HTMLInputElement>): void => {
     event.preventDefault()
-    setAmenities((amenities: string[]): string[] => event.target.checked ? [
+    setAmenities((amenities): string[] => event.target.checked ? [
       ...amenities,
       event.target.value
-    ] : amenities.filter((amenity: string): boolean => amenity !== event.target.value))
+    ] : amenities.filter((amenity): boolean => amenity !== event.target.value))
   }
   return (
     <form action={async (): Promise<void> => {
@@ -105,8 +104,8 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
         body: {
           ...changes,
           amenities: amenities.length !== listing.amenities?.length || amenities.some((
-            amenity: string,
-            index: number
+            amenity,
+            index
           ): boolean => amenity !== listing.amenities?.[index]) ? amenities : undefined
         }
       })
@@ -133,7 +132,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           className='border rounded w-full py-2 px-3'
           required
           defaultValue={type}
-          onChange={(event: ChangeEvent<HTMLSelectElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setType(event.target.value)
           }}
@@ -175,7 +174,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           className='border rounded w-full py-2 px-3 mb-2'
           required
           defaultValue={title}
-          onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setTitle(event.target.value)
           }}
@@ -195,7 +194,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           rows={4}
           required
           defaultValue={description}
-          onChange={(event: ChangeEvent<HTMLTextAreaElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setDescription(event.target.value)
           }}
@@ -216,7 +215,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           placeholder='Street'
           required
           defaultValue={street}
-          onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setStreet(event.target.value)
           }}
@@ -229,7 +228,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           placeholder='City'
           required
           defaultValue={city}
-          onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setCity(event.target.value)
           }}
@@ -242,7 +241,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           placeholder='State'
           required
           defaultValue={state}
-          onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setState(event.target.value)
           }}
@@ -255,7 +254,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           placeholder='Zip Code'
           required
           defaultValue={zip}
-          onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setZip(event.target.value)
           }}
@@ -276,7 +275,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
             className='border rounded w-full py-2 px-3'
             required
             defaultValue={beds}
-            onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+            onChange={(event): void => {
               event.preventDefault()
               setBeds(parseInt(event.target.value))
             }}
@@ -296,7 +295,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
             className='border rounded w-full py-2 px-3'
             required
             defaultValue={baths}
-            onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+            onChange={(event): void => {
               event.preventDefault()
               setBaths(parseFloat(event.target.value))
             }}
@@ -316,7 +315,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
             className='border rounded w-full py-2 px-3'
             required
             defaultValue={sqft}
-            onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+            onChange={(event): void => {
               event.preventDefault()
               setSqft(parseFloat(event.target.value))
             }}
@@ -564,7 +563,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
               name='weeklyRate'
               className='border rounded w-full py-2 px-3'
               defaultValue={weeklyRate}
-              onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+              onChange={(event): void => {
                 event.preventDefault()
                 setWeeklyRate(parseFloat(event.target.value))
               }}
@@ -583,7 +582,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
               name='monthlyRate'
               className='border rounded w-full py-2 px-3'
               defaultValue={monthlyRate}
-              onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+              onChange={(event): void => {
                 event.preventDefault()
                 setMonthlyRate(parseFloat(event.target.value))
               }}
@@ -602,7 +601,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
               name='nightlyRate'
               className='border rounded w-full py-2 px-3'
               defaultValue={nightlyRate}
-              onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+              onChange={(event): void => {
                 event.preventDefault()
                 setNightlyRate(parseFloat(event.target.value))
               }}
@@ -623,7 +622,7 @@ const EditListingForm: FunctionComponent<ComponentListing> = ({listing}): ReactE
           name='ownerPhone'
           className='border rounded w-full py-2 px-3'
           defaultValue={ownerPhone}
-          onChange={(event: ChangeEvent<HTMLInputElement>): void => {
+          onChange={(event): void => {
             event.preventDefault()
             setOwnerPhone(event.target.value)
           }}

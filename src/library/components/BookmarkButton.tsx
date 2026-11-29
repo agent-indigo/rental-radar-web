@@ -1,7 +1,6 @@
 'use client'
 import {
   FunctionComponent,
-  MouseEvent,
   ReactElement
 } from 'react'
 import {FaBookmark} from 'react-icons/fa'
@@ -13,12 +12,11 @@ import {
   useGetListingBookmarkedStatusQuery,
 } from '@/redux/slices/listingsApiSlice'
 import ListingActionProps from '@/types/ListingActionProps'
-import Listing from '@/types/Listing'
 const BookmarkButton: FunctionComponent<ListingActionProps> = ({
   listing,
   userId
-}): ReactElement | null => {
-  const {id}: Listing = listing
+}): ReactElement => {
+  const {id} = listing
   const {
     data,
     error,
@@ -36,11 +34,13 @@ const BookmarkButton: FunctionComponent<ListingActionProps> = ({
       {error.toString()}
     </h1>
   ) : userId === listing.ownerId ? (
-    null
+    <p>
+      This is one of your listings.
+    </p>
   ) : (
     <button
       disabled={!userId}
-      onClick={async (event: MouseEvent): Promise<void> => {
+      onClick={async (event): Promise<void> => {
         event.preventDefault()
         if (isBookmarked) {
           const {error} = await deleteBookmark(id)

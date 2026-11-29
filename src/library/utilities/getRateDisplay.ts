@@ -1,5 +1,5 @@
 import Listing from '@/types/Listing'
-const getRateDisplay = (listing: Listing): string | undefined => {
+const getRateDisplay = (listing: Listing): string => {
   const {
     nightlyRate,
     weeklyRate,
@@ -11,6 +11,8 @@ const getRateDisplay = (listing: Listing): string | undefined => {
     return `${weeklyRate.toLocaleString()}/week`
   } else if (nightlyRate) {
     return `${nightlyRate.toLocaleString()}/night`
+  } else {
+    return 'Rates available by inquiry.'
   }
 }
 export default getRateDisplay

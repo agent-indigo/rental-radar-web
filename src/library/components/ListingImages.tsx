@@ -10,7 +10,7 @@ import {
 } from 'react-photoswipe-gallery'
 import ImageUrls from '@/types/ImageUrls'
 const ListingImages: FunctionComponent<ImageUrls> = ({imageUrls}): ReactElement => {
-  const imageUrl: string = imageUrls![0]
+  const imageUrl = imageUrls![0]
   return (
     <Gallery>
       {imageUrls!.length === 1 ? (
@@ -39,16 +39,12 @@ const ListingImages: FunctionComponent<ImageUrls> = ({imageUrls}): ReactElement 
       ) : (
         <div className='grid grid-cols-2 gap-4'>
           {imageUrls!.map((
-            imageUrl: string,
-            index: number
+            imageUrl,
+            index
           ): ReactElement => (
             <div
               key={index}
-              className={
-                imageUrls!.length === 3 && index === 2
-                ? 'col-span-2'
-                : 'col-span-1'
-              }
+              className={imageUrls!.length === 3 && index === 2 ? 'col-span-2' : 'col-span-1'}
             >
               <Item
                 original={imageUrl}

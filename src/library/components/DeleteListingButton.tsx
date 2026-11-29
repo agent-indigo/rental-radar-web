@@ -1,7 +1,6 @@
 'use client'
 import {
   FunctionComponent,
-  MouseEvent,
   ReactElement
 } from 'react'
 import {toast} from 'react-toastify'
@@ -11,7 +10,7 @@ const DeleteListingButton: FunctionComponent<Id> = ({id}): ReactElement => {
   const [deleteListing] = useDeleteListingMutation()
   return (
     <button
-      onClick={async (event: MouseEvent): Promise<void> => {
+      onClick={async (event): Promise<void> => {
         event.preventDefault()
         const {error} = await deleteListing(id)
         if (error) {

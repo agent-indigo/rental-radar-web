@@ -4,7 +4,6 @@ import {
   ReactElement
 } from 'react'
 import InfoBoxProps from '@/types/InfoBoxProps'
-import ButtonProps from '@/types/ButtonProps'
 const InfoBox: FunctionComponent<InfoBoxProps> = ({
   heading,
   bgColor = 'bg-gray-100',
@@ -16,7 +15,7 @@ const InfoBox: FunctionComponent<InfoBoxProps> = ({
     url,
     bgColor: buttonBgColor,
     text
-  }: ButtonProps = buttonProps
+  } = buttonProps
   return (
     <div className={`${bgColor} p-6 rounded-lg shadow-md`}>
       <h2 className={`${textColor} text-2xl font-bold`}>

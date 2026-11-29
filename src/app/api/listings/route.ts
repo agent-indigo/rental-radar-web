@@ -12,9 +12,6 @@ import ImageId from '@/types/ImageId'
 import ImageUrl from '@/types/ImageUrl'
 import Listing from '@/types/Listing'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
-import {User} from 'better-auth'
-import {UserWithRole} from 'better-auth/plugins'
-import {UploadApiResponse} from 'cloudinary'
 import {revalidatePath} from 'next/cache'
 import {
   NextRequest,
@@ -31,17 +28,17 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
         id: ownerId,
         name: ownerName,
         email: ownerEmail
-      }: User = session.user
-      const formData: FormData = await request.formData()
-      const amenities: string[] = formData.getAll('amenities').map((amenity: FormDataEntryValue): string => amenity.valueOf().toString())
+      } = session.user
+      const formData = await request.formData()
+      const amenities = formData.getAll('amenities').map((amenity): string => amenity.valueOf().toString())
       const imageUrls: string[] = []
       const imageIds: string[] = []
-      await Promise.all(formData.getAll('files').map(async (file: FormDataEntryValue): Promise<void> => {
+      await Promise.all(formData.getAll('files').map(async (file): Promise<void> => {
         if (file instanceof File) {
           const {
             secure_url,
             public_id
-          }: UploadApiResponse = await cloudinary.uploader.upload(
+          } = await cloudinary.uploader.upload(
             `data:image/png;base64,${Buffer.from(new Uint8Array(await file.arrayBuffer())).toString('base64')}`, {
               folder: process.env.CLOUDINARY_FOLDER_NAME ?? 'RentalRadar'
             }
@@ -51,7 +48,7 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
         }
       }))
       await connectToSqlDb()
-      const listing: Model<Listing> = await listingSqlModel.create({
+      const listing = await listingSqlModel.create({
         ownerId,
         title: formData.get('title')!.valueOf().toString(),
         type: formData.get('type')!.valueOf().toString(),
@@ -69,17 +66,17 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
         ownerPhone: formData.get('ownerPhone')?.valueOf().toString(),
         isFeatured: false
       })
-      const listingId: string | undefined = listing.getDataValue('id')
+      const listingId = listing.getDataValue('id')
       if (listingId) {
-        await Promise.all(amenities.map(async (amenity: string): Promise<Model<Amenity>> => await amenitySqlModel.create({
+        await Promise.all(amenities.map(async (amenity): Promise<Model<Amenity>> => await amenitySqlModel.create({
           listingId,
           amenity
         })))
-        await Promise.all(imageUrls.map(async (imageUrl: string): Promise<Model<ImageUrl>> => await imageUrlSqlModel.create({
+        await Promise.all(imageUrls.map(async (imageUrl): Promise<Model<ImageUrl>> => await imageUrlSqlModel.create({
           listingId,
           imageUrl
         })))
-        await Promise.all(imageIds.map(async (imageId: string): Promise<Model<ImageId>> => await imageIdSqlModel.create({
+        await Promise.all(imageIds.map(async (imageId): Promise<Model<ImageId>> => await imageIdSqlModel.create({
           listingId,
           imageId
         })))
@@ -104,17 +101,17 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
 }
 export const GET = async (request: NextRequest): Promise<NextResponse> => {
   try {
-    const page: string = new URL(request.url).searchParams.get('page') ?? '1'
+    const page = new URL(request.url).searchParams.get('page') ?? '1'
     await connectToSqlDb()
     return success200response(await listingSqlModel.findAll({
       offset: (parseInt(page) - 1) * 6,
       limit: 6
-    }).then((listings: Model<Listing>[]): Promise<Listing[]> => Promise.all(listings.map(async (listing: Model<Listing>): Promise<Listing> => {
-      const listingId: string | undefined = listing.getDataValue('id')
+    }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
+      const listingId = listing.getDataValue('id')
       const {
         name: ownerName,
         email: ownerEmail
-      }: UserWithRole = await authentication.api.getUser({
+      } = await authentication.api.getUser({
         query: {
           id: listing.getDataValue('ownerId')
         },
@@ -128,12 +125,12 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
           where: {
             listingId
           }
-        }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+        }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
         imageUrls: await imageUrlSqlModel.findAll({
           where: {
             listingId
           }
-        }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+        }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
       }
     }))))
   } catch(error: any) {

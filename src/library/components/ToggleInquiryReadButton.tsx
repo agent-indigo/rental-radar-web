@@ -1,7 +1,6 @@
 'use client'
 import {
   FunctionComponent,
-  MouseEvent,
   ReactElement
 } from 'react'
 import {toast} from 'react-toastify'
@@ -14,7 +13,7 @@ const ToggleInquiryReadButton: FunctionComponent<ToggInqRdBtnProps> = ({
   const [toggleInquiryRead] = useToggleInquiryReadMutation()
   return (
     <button
-      onClick={async (event: MouseEvent): Promise<void> => {
+      onClick={async (event): Promise<void> => {
         event.preventDefault()
         const {
           data,

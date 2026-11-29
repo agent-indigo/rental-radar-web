@@ -6,7 +6,6 @@ import {
 import {toast} from 'react-toastify'
 import SubmitButton from '@/components/SubmitButton'
 import {useSubmitInquiryMutation} from '@/redux/slices/inquiriesApiSlice'
-import Listing from '@/types/Listing'
 import ListingActionProps from '@/types/ListingActionProps'
 const SubmitInquiryForm: FunctionComponent<ListingActionProps> = ({
   listing,
@@ -15,7 +14,7 @@ const SubmitInquiryForm: FunctionComponent<ListingActionProps> = ({
   const {
     id,
     ownerId
-  }: Listing = listing
+  } = listing
   const isOwner: boolean = userId === ownerId
   const [submitInquiry] = useSubmitInquiryMutation()
   return (
@@ -24,7 +23,7 @@ const SubmitInquiryForm: FunctionComponent<ListingActionProps> = ({
         {userId ? isOwner ? 'This is one of your listings.' : 'Inquiry Form' : 'Sign in to inquire.'}
       </h3>
       {userId && !isOwner && (
-        <form action={async (body: FormData): Promise<void> => {
+        <form action={async (body): Promise<void> => {
           const {error} = await submitInquiry(body)
           if (error) {
             toast.error(error.toString())

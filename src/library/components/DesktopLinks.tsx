@@ -1,15 +1,13 @@
 'use client'
 import NavMenuProps from '@/types/NavMenuProps'
 import Link from 'next/link'
-import {
-  usePathname
-} from 'next/navigation'
+import {usePathname} from 'next/navigation'
 import {
   FunctionComponent,
   ReactElement
 } from 'react'
 const DesktopLinks: FunctionComponent<NavMenuProps> = ({userIsSignedIn}): ReactElement => {
-  const pathname: string = usePathname()
+  const pathname = usePathname()
   return (
     <>
       <Link

@@ -5,17 +5,15 @@ import {
 } from 'react'
 import {useRouter} from 'next/navigation'
 import {toast} from 'react-toastify'
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import SubmitButton from '@/components/SubmitButton'
 import {useAddImagesToListingMutation} from '@/redux/slices/listingsApiSlice'
 import ComponentListing from '@/types/ComponentListing'
-import Listing from '@/types/Listing'
 const AddImagesForm: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
-  const router: AppRouterInstance = useRouter()
-  const {id}: Listing = listing
+  const router = useRouter()
+  const {id} = listing
   const [addImageToListing] = useAddImagesToListingMutation()
   return (
-    <form action={async (body: FormData): Promise<void> => {
+    <form action={async (body): Promise<void> => {
       const {error} = await addImageToListing({
         id,
         body

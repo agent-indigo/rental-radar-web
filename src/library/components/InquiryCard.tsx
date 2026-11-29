@@ -6,7 +6,6 @@ import Link from 'next/link'
 import DeleteInquiryButton from './DeleteInquiryButton'
 import ToggleInquiryReadButton from './ToggleInquiryReadButton'
 import ComponentInquiry from '@/types/ComponentInquiry'
-import Inquiry from '@/types/Inquiry'
 const InquiryCard: FunctionComponent<ComponentInquiry> = ({inquiry}): ReactElement => {
   const {
     id,
@@ -18,7 +17,7 @@ const InquiryCard: FunctionComponent<ComponentInquiry> = ({inquiry}): ReactEleme
     body,
     isRead,
     createdAt
-  }: Inquiry = inquiry
+  } = inquiry
   return (
     <div className='relative bg-white p-4 rounded-md shadow-md border border-gray-200'>
       {!isRead && (

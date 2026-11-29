@@ -12,7 +12,6 @@ import {
 } from 'react-icons/fa'
 import getRateDisplay from '@/utilities/getRateDisplay'
 import ComponentListing from '@/types/ComponentListing'
-import Listing from '@/types/Listing'
 import RateDisplay from '@/components/RateDisplay'
 const FeaturedListingCard: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
   const {
@@ -25,7 +24,7 @@ const FeaturedListingCard: FunctionComponent<ComponentListing> = ({listing}): Re
     baths,
     sqft,
     imageUrls
-  }: Listing = listing
+  } = listing
   return (
     <div className='bg-white rounded-xl shadow-md relative flex flex-col md:flex-row'>
       <Image

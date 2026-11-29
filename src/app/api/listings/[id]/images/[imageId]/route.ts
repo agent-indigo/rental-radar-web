@@ -8,19 +8,13 @@ import amenitySqlModel from '@/models/amenitySqlModel'
 import imageIdSqlModel from '@/models/imageIdSqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
-import Amenity from '@/types/Amenity'
-import DeleteImageParams from '@/types/DeleteImageParams'
-import ImageUrl from '@/types/ImageUrl'
-import Listing from '@/types/Listing'
 import RequestParams from '@/types/RequestParams'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
-import {User} from 'better-auth'
 import {revalidatePath} from 'next/cache'
 import {
   NextRequest,
   NextResponse
 } from 'next/server'
-import {Model} from 'sequelize'
 export const DELETE = async (
   request: NextRequest,
   {params}: RequestParams
@@ -33,21 +27,21 @@ export const DELETE = async (
       const {
         id: listingId,
         imageId
-      }: DeleteImageParams = await params
+      } = await params
       await connectToSqlDb()
-      const listing: Model<Listing> | null = await listingSqlModel.findByPk(listingId)
+      const listing = await listingSqlModel.findByPk(listingId)
       if (listing) {
         const {
           id: userId,
           name: ownerName,
           email: ownerEmail
-        }: User = session.user
+        } = session.user
         if (listing.getDataValue('ownerId') === userId) {
           await imageUrlSqlModel.findAll({
             where: {
               listingId
             }
-          }).then((imageUrls: Model<ImageUrl>[]): Promise<void[]> => Promise.all((imageUrls.map(async (imageUrl: Model<ImageUrl>): Promise<void> => {
+          }).then((imageUrls): Promise<void[]> => Promise.all((imageUrls.map(async (imageUrl): Promise<void> => {
             if (imageUrl.getDataValue('imageUrl').includes(imageId)) await imageUrl.destroy()
           }))))
           await imageIdSqlModel.destroy({
@@ -69,12 +63,12 @@ export const DELETE = async (
               where: {
                 listingId
               }
-            }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+            }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
             imageUrls: await imageUrlSqlModel.findAll({
               where: {
                 listingId
               }
-            }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+            }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
           })
         } else {
           return error401response

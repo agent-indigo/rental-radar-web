@@ -5,16 +5,12 @@ import success200response from '@/httpResponses/success200response'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
-import Amenity from '@/types/Amenity'
-import ImageUrl from '@/types/ImageUrl'
 import Listing from '@/types/Listing'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
-import {User} from 'better-auth'
 import {
   NextRequest,
   NextResponse
 } from 'next/server'
-import {Model} from 'sequelize'
 export const GET = async (request: NextRequest): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
@@ -25,14 +21,14 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
         id: ownerId,
         name: ownerName,
         email: ownerEmail
-      }: User = session.user
+      } = session.user
       await connectToSqlDb()
       return success200response(await listingSqlModel.findAll({
         where: {
           ownerId
         }
-      }).then((listings: Model<Listing>[]): Promise<Listing[]> => Promise.all(listings.map(async (listing: Model<Listing>): Promise<Listing> => {
-        const listingId: string | undefined = listing.getDataValue('id')
+      }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
+        const listingId = listing.getDataValue('id')
         return {
           ...listing.toJSON(),
           ownerName,
@@ -41,12 +37,12 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
             where: {
               listingId
             }
-          }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+          }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
           imageUrls: await imageUrlSqlModel.findAll({
             where: {
               listingId
             }
-          }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+          }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
         }
       }))))
     } else {

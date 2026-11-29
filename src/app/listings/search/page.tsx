@@ -5,12 +5,8 @@ import {
 import {Metadata} from 'next'
 import Link from 'next/link'
 import {headers} from 'next/headers'
-import {
-  Model,
-  Op
-} from 'sequelize'
+import {Op} from 'sequelize'
 import {FaArrowCircleLeft} from 'react-icons/fa'
-import {UserWithRole} from 'better-auth/plugins'
 import SearchListingsForm from '@/components/SearchListingsForm'
 import ListingCard from '@/components/ListingCard'
 import FeaturedListings from '@/components/FeaturedListings'
@@ -21,8 +17,6 @@ import listingSqlModel from '@/models/listingSqlModel'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import Listing from '@/types/Listing'
-import Amenity from '@/types/Amenity'
-import ImageUrl from '@/types/ImageUrl'
 export const metadata: Metadata = {
   title: 'Search Results'
 }
@@ -34,7 +28,7 @@ const SearchResultsPage: FunctionComponent<any> = async ({searchParams}): Promis
     size = 6
   } = await searchParams
   await connectToSqlDb()
-  const results: Listing[] = await listingSqlModel.findAll({
+  const results = await listingSqlModel.findAll({
     where: {
       type, [
         Op.or
@@ -56,12 +50,12 @@ const SearchResultsPage: FunctionComponent<any> = async ({searchParams}): Promis
         ]: `%${keywords.trim()}%`
       }}]
     }
-  }).then((results: Model<Listing>[]): Promise<Listing[]> => Promise.all(results.map(async (result: Model<Listing>): Promise<Listing> => {
+  }).then((results): Promise<Listing[]> => Promise.all(results.map(async (result): Promise<Listing> => {
     const listingId: string | undefined = result.getDataValue('id')
     const {
       name: ownerName,
       email: ownerEmail
-    }: UserWithRole = await authentication.api.getUser({
+    } = await authentication.api.getUser({
       query: {
         id: result.getDataValue('ownerId')
       },
@@ -75,12 +69,12 @@ const SearchResultsPage: FunctionComponent<any> = async ({searchParams}): Promis
         where: {
           listingId
         }
-      }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+      }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
       imageUrls: await imageUrlSqlModel.findAll({
         where: {
           listingId
         }
-      }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+      }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
     }
   })))
   return (
@@ -109,7 +103,7 @@ const SearchResultsPage: FunctionComponent<any> = async ({searchParams}): Promis
             </p>
           ) : (
             <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
-              {results.map((listing: Listing): ReactElement => (
+              {results.map((listing): ReactElement => (
                 <ListingCard
                   key={listing.id}
                   listing={listing}

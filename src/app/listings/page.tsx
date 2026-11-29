@@ -4,8 +4,6 @@ import {
 } from 'react'
 import {Metadata} from 'next'
 import {headers} from 'next/headers'
-import {Model} from 'sequelize'
-import {UserWithRole} from 'better-auth/plugins'
 import FeaturedListings from '@/components/FeaturedListings'
 import SearchListingsForm from '@/components/SearchListingsForm'
 import Listings from '@/components/Listings'
@@ -15,8 +13,6 @@ import listingSqlModel from '@/models/listingSqlModel'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import Listing from '@/types/Listing'
-import Amenity from '@/types/Amenity'
-import ImageUrl from '@/types/ImageUrl'
 export const metadata: Metadata = {
   title: 'All Listings'
 }
@@ -38,12 +34,12 @@ const ListingsPage: FunctionComponent<any> = async ({searchParams}): Promise<Rea
         listings={await listingSqlModel.findAll({
           offset: (parseInt(page.toString() ?? '1') - 1) * size,
           limit: size
-        }).then((listings: Model<Listing>[]): Promise<Listing[]> => Promise.all(listings.map(async (listing: Model<Listing>): Promise<Listing> => {
+        }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
           const listingId: string | undefined = listing.getDataValue('id')
           const {
             name: ownerName,
             email: ownerEmail
-          }: UserWithRole = await authentication.api.getUser({
+          } = await authentication.api.getUser({
             query: {
               id: listing.getDataValue('ownerId')
             },
@@ -57,12 +53,12 @@ const ListingsPage: FunctionComponent<any> = async ({searchParams}): Promise<Rea
               where: {
                 listingId
               }
-            }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+            }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
             imageUrls: await imageUrlSqlModel.findAll({
               where: {
                 listingId
               }
-            }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+            }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
           }
         })))}
         total={await listingSqlModel.count()}

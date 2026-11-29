@@ -5,14 +5,13 @@ import {
 } from 'react'
 import {useRouter} from 'next/navigation'
 import {toast} from 'react-toastify'
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import SubmitButton from '@/components/SubmitButton'
 import {useSubmitListingMutation} from '@/redux/slices/listingsApiSlice'
 const SubmitListingForm: FunctionComponent = (): ReactElement => {
-  const router: AppRouterInstance = useRouter()
+  const router = useRouter()
   const [submitListing] = useSubmitListingMutation()
   return (
-    <form action={async (body: FormData): Promise<void> => {
+    <form action={async (body): Promise<void> => {
       const {
         data,
         error

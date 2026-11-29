@@ -2,18 +2,16 @@
 import defaultUserImage from '@/assets/images/profile.png'
 import ComponentImageUrl from '@/types/ComponentImageUrl'
 import authenticationClient from '@/utilities/authenticationClient'
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import Image from 'next/image'
 import Link from 'next/link'
 import {useRouter} from 'next/navigation'
 import {
   FunctionComponent,
-  MouseEvent,
   ReactElement,
   useState
 } from 'react'
 const UserMenu: FunctionComponent<ComponentImageUrl> = ({imageUrl}): ReactElement => {
-  const router: AppRouterInstance = useRouter()
+  const router = useRouter()
   const [
     userMenuIsOpen,
     setUserMenuIsOpen
@@ -27,9 +25,9 @@ const UserMenu: FunctionComponent<ComponentImageUrl> = ({imageUrl}): ReactElemen
           id='user-menu-button'
           aria-expanded='false'
           aria-haspopup='true'
-          onClick={(event: MouseEvent): void => {
+          onClick={(event): void => {
             event.preventDefault()
-            setUserMenuIsOpen((previousValue: boolean): boolean => !previousValue)
+            setUserMenuIsOpen((previousValue): boolean => !previousValue)
           }}
         >
           <span className='absolute -inset-1.5'/>
@@ -61,7 +59,7 @@ const UserMenu: FunctionComponent<ComponentImageUrl> = ({imageUrl}): ReactElemen
             role='menuitem'
             tabIndex={-1}
             id='user-menu-item-0'
-            onClick={(event: MouseEvent): void => {
+            onClick={(event): void => {
               event.preventDefault()
               setUserMenuIsOpen(false)
             }}
@@ -74,7 +72,7 @@ const UserMenu: FunctionComponent<ComponentImageUrl> = ({imageUrl}): ReactElemen
             role='menuitem'
             tabIndex={-1}
             id='user-menu-item-2'
-            onClick={(event: MouseEvent): void => {
+            onClick={(event): void => {
               event.preventDefault()
               setUserMenuIsOpen(false)
             }}
@@ -87,7 +85,7 @@ const UserMenu: FunctionComponent<ComponentImageUrl> = ({imageUrl}): ReactElemen
             role='menuitem'
             tabIndex={-1}
             id='user-menu-item-2'
-            onClick={async (event: MouseEvent): Promise<void> => {
+            onClick={async (event): Promise<void> => {
               event.preventDefault()
               setUserMenuIsOpen(false)
               await authenticationClient.signOut()

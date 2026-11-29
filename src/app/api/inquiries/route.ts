@@ -7,16 +7,12 @@ import success200response from '@/httpResponses/success200response'
 import inquirySqlModel from '@/models/inquirySqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
 import Inquiry from '@/types/Inquiry'
-import Listing from '@/types/Listing'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
-import {User} from 'better-auth'
-import {UserWithRole} from 'better-auth/plugins'
 import {revalidatePath} from 'next/cache'
 import {
   NextRequest,
   NextResponse
 } from 'next/server'
-import {Model} from 'sequelize'
 export const POST = async (request: NextRequest): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
@@ -27,15 +23,15 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
         id: senderId,
         name: senderName,
         email: senderEmail
-      }: User = session.user
-      const formData: FormData = await request.formData()
-      const recipientId: string = formData.get('recipientId')!.valueOf().toString()
+      } = session.user
+      const formData = await request.formData()
+      const recipientId = formData.get('recipientId')!.valueOf().toString()
       if (recipientId !== senderId) {
-        const listingId: string = formData.get('listingId')!.valueOf().toString()
+        const listingId = formData.get('listingId')!.valueOf().toString()
         await connectToSqlDb()
-        const listing: Model<Listing> | null = await listingSqlModel.findByPk(listingId)
+        const listing = await listingSqlModel.findByPk(listingId)
         if (listing) {
-          const inquiry: Model<Inquiry> = await inquirySqlModel.create({
+          const inquiry = await inquirySqlModel.create({
             senderId,
             recipientId,
             listingId,
@@ -77,11 +73,11 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
         where: {
           recipientId: session.user.id
         }
-      }).then((inquiries: Model<Inquiry>[]): Promise<Inquiry[]> => Promise.all(inquiries.map(async (inquiry: Model<Inquiry>): Promise<Inquiry> => {
+      }).then((inquiries): Promise<Inquiry[]> => Promise.all(inquiries.map(async (inquiry): Promise<Inquiry> => {
         const {
           name: senderName,
           email: senderEmail
-        }: UserWithRole = await authentication.api.getUser({
+        } = await authentication.api.getUser({
           query: {
             id: inquiry.getDataValue('senderId')
           },
@@ -89,7 +85,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
         })
         return {
           ...inquiry.toJSON(),
-          listingTitle: await listingSqlModel.findByPk(inquiry.getDataValue('listingId')).then((listing: Model<Listing> | null): string => listing!.getDataValue('title')),
+          listingTitle: await listingSqlModel.findByPk(inquiry.getDataValue('listingId')).then((listing): string => listing!.getDataValue('title')),
           senderName,
           senderEmail
         }

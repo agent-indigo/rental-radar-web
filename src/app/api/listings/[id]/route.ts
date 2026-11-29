@@ -7,22 +7,18 @@ import success200response from '@/httpResponses/success200response'
 import success201response from '@/httpResponses/success201response'
 import success204response from '@/httpResponses/success204response'
 import amenitySqlModel from '@/models/amenitySqlModel'
+import imageIdSqlModel from '@/models/imageIdSqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
 import Amenity from '@/types/Amenity'
-import Id from '@/types/Id'
-import ImageUrl from '@/types/ImageUrl'
 import Listing from '@/types/Listing'
 import RequestParams from '@/types/RequestParams'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
-import {User} from 'better-auth'
-import {UserWithRole} from 'better-auth/plugins'
 import {revalidatePath} from 'next/cache'
 import {
   NextRequest,
   NextResponse
 } from 'next/server'
-import {Model, Transaction} from 'sequelize'
 export const DELETE = async (
   request: NextRequest,
   {params}: RequestParams
@@ -32,13 +28,17 @@ export const DELETE = async (
       headers: request.headers
     })
     if (session) {
-      const {id: listingId}: Id = await params
+      const {id: listingId} = await params
       await connectToSqlDb()
-      const listing: Model<Listing> | null = await listingSqlModel.findByPk(listingId)
+      const listing = await listingSqlModel.findByPk(listingId)
       if (listing) {
-        const {id: userId}: User = session.user
+        const {id: userId} = session.user
         if (listing.getDataValue('ownerId') === userId) {
-          listing.getDataValue('imageIds')?.map(async (imageId: string): Promise<void> => await cloudinary.uploader.destroy(imageId))
+          await imageIdSqlModel.findAll({
+            where: {
+              listingId
+            }
+          }).then((imageIds): Promise<void[]> => Promise.all(imageIds.map(async (imageId): Promise<void> => await cloudinary.uploader.destroy(imageId.getDataValue('imageId')))))
           await listing.destroy()
           revalidatePath(
             '/',
@@ -67,11 +67,11 @@ export const PATCH = async (
       headers: request.headers
     })
     if (session) {
-      const {id: listingId}: Id = await params
+      const {id: listingId} = await params
       await connectToSqlDb()
-      const listing: Model<Listing> | null = await listingSqlModel.findByPk(listingId)
+      const listing = await listingSqlModel.findByPk(listingId)
       if (listingId && listing) {
-        const {id: userId}: User = session.user
+        const {id: userId} = session.user
         if (listing.getDataValue('ownerId') === userId) {
           const {
             title,
@@ -108,13 +108,13 @@ export const PATCH = async (
           const {
             name: ownerName,
             email: ownerEmail
-          }: UserWithRole = await authentication.api.getUser({
+          } = await authentication.api.getUser({
             query: {
               id: listing.getDataValue('ownerId')
             },
             headers: request.headers
           })
-          await listing.sequelize.transaction(async (transaction: Transaction): Promise<void> => {
+          await listing.sequelize.transaction(async (transaction): Promise<void> => {
             await listing.update(
               changes, {
                 transaction
@@ -127,7 +127,7 @@ export const PATCH = async (
                 },
                 transaction
               })
-              await amenitySqlModel.bulkCreate(amenities.map((amenity: string): Amenity => ({
+              await amenitySqlModel.bulkCreate(amenities.map((amenity): Amenity => ({
                 listingId,
                 amenity
               })), {
@@ -147,12 +147,12 @@ export const PATCH = async (
               where: {
                 listingId
               }
-            }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+            }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
             imageUrls: await imageUrlSqlModel.findAll({
               where: {
                 listingId
               }
-            }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+            }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
           })
         } else {
           return error401response
@@ -172,14 +172,14 @@ export const GET = async (
   {params}: RequestParams
 ): Promise<NextResponse> => {
   try {
-    const {id: listingId}: Id = await params
+    const {id: listingId} = await params
     await connectToSqlDb()
-    const listing: Model<Listing> | null = await listingSqlModel.findByPk(listingId)
+    const listing = await listingSqlModel.findByPk(listingId)
     if (listing) {
       const {
         name,
         email
-      }: UserWithRole = await authentication.api.getUser({
+      } = await authentication.api.getUser({
         query: {
           id: listing.getDataValue('ownerId')
         },
@@ -193,12 +193,12 @@ export const GET = async (
           where: {
             listingId
           }
-        }).then((amenities: Model<Amenity>[]): string[] => amenities.map((amenity: Model<Amenity>): string => amenity.getDataValue('amenity'))),
+        }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
         imageUrls: await imageUrlSqlModel.findAll({
           where: {
             listingId
           }
-        }).then((imageUrls: Model<ImageUrl>[]): string[] => imageUrls.map((imageUrl: Model<ImageUrl>): string => imageUrl.getDataValue('imageUrl')))
+        }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
       })
     } else {
       return error404response

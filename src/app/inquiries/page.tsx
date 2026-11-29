@@ -3,32 +3,29 @@ import {
   ReactElement
 } from 'react'
 import {Metadata} from 'next'
-import {Model} from 'sequelize'
 import {headers} from 'next/headers'
-import {UserWithRole} from 'better-auth/plugins'
 import authentication from '@/connectors/authentication'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
 import inquirySqlModel from '@/models/inquirySqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
 import InquiryCard from '@/components/InquiryCard'
 import Inquiry from '@/types/Inquiry'
-import Listing from '@/types/Listing'
 export const metadata: Metadata = {
   title: 'My Received Inquiries'
 }
 const InquiriesPage: FunctionComponent = async (): Promise<ReactElement> => {
   await connectToSqlDb()
-  const inquiries: Inquiry[] = await inquirySqlModel.findAll({
+  const inquiries = await inquirySqlModel.findAll({
     where: {
       recipientId: (await authentication.api.getSession({
         headers: await headers()
       }))!.user.id
     }
-  }).then((inquiries: Model<Inquiry>[]): Promise<Inquiry[]> => Promise.all(inquiries.map(async (inquiry: Model<Inquiry>): Promise<Inquiry> => {
+  }).then((inquiries): Promise<Inquiry[]> => Promise.all(inquiries.map(async (inquiry): Promise<Inquiry> => {
     const {
       email,
       name
-    }: UserWithRole = await authentication.api.getUser({
+    } = await authentication.api.getUser({
       query: {
         id: inquiry.getDataValue('senderId')
       },
@@ -36,7 +33,7 @@ const InquiriesPage: FunctionComponent = async (): Promise<ReactElement> => {
     })
     return {
       ...inquiry.toJSON(),
-      listingTitle: await listingSqlModel.findByPk(inquiry.getDataValue('listingId')).then((listing: Model<Listing> | null): string => listing!.getDataValue('title')),
+      listingTitle: await listingSqlModel.findByPk(inquiry.getDataValue('listingId')).then((listing): string => listing!.getDataValue('title')),
       senderName: name,
       senderEmail: email
     }
@@ -53,7 +50,7 @@ const InquiriesPage: FunctionComponent = async (): Promise<ReactElement> => {
               <p>
                 You have not received any inquiries.
               </p>
-            ) : (inquiries.map((inquiry: Inquiry): ReactElement => (
+            ) : (inquiries.map((inquiry): ReactElement => (
               <InquiryCard
                 key={inquiry.id}
                 inquiry={inquiry}
