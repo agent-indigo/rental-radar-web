@@ -20,7 +20,14 @@ const InquiriesPage: FunctionComponent = async (): Promise<ReactElement> => {
       recipientId: (await authentication.api.getSession({
         headers: await headers()
       }))!.user.id
-    }
+    },
+    order: [[
+      'isRead',
+      'ASC'
+    ], [
+      'createdAt',
+      'DESC'
+    ]]
   }).then((inquiries): Promise<Inquiry[]> => Promise.all(inquiries.map(async (inquiry): Promise<Inquiry> => {
     const {
       email,

@@ -72,7 +72,14 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
       return success200response(await inquirySqlModel.findAll({
         where: {
           recipientId: session.user.id
-        }
+        },
+        order: [[
+          'isRead',
+          'ASC'
+        ], [
+          'createdAt',
+          'DESC'
+        ]]
       }).then((inquiries): Promise<Inquiry[]> => Promise.all(inquiries.map(async (inquiry): Promise<Inquiry> => {
         const {
           name: senderName,
