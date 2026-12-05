@@ -25,9 +25,7 @@ const ListingMap: FunctionComponent<ComponentListing> = ({listing}): ReactElemen
     lat,
     lng
   }: LatLngLiteral = data
-  return isFetching ? (
-    <Spinner loading={isFetching}/>
-  ) : error ? (
+  return isFetching ? <Spinner loading={isFetching}/> : error ? (
     <h1 className='text-red-500 text-center font-bold'>
       Error geolocating property.
     </h1>

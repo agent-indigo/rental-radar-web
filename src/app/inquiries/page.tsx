@@ -19,7 +19,7 @@ const InquiriesPage: FunctionComponent = async (): Promise<ReactElement> => {
     where: {
       recipientId: (await authentication.api.getSession({
         headers: await headers()
-      }))!.user.id
+      }))?.user.id
     },
     order: [[
       'isRead',
@@ -57,12 +57,12 @@ const InquiriesPage: FunctionComponent = async (): Promise<ReactElement> => {
               <p>
                 You have not received any inquiries.
               </p>
-            ) : (inquiries.map((inquiry): ReactElement => (
+            ) : inquiries.map((inquiry): ReactElement => (
               <InquiryCard
                 key={inquiry.id}
                 inquiry={inquiry}
               />
-            )))}
+            ))}
           </div>
         </div>
       </div>

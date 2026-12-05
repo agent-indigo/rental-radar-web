@@ -27,9 +27,7 @@ const BookmarkButton: FunctionComponent<ListingActionProps> = ({
   const [deleteBookmark] = useDeleteBookmarkMutation()
   const {isBookmarked} = data
   const buttonBg: string = isBookmarked ? 'red' : 'blue'
-  return isFetching ? (
-    <Spinner loading={isFetching}/>
-  ) : error ? (
+  return isFetching ? <Spinner loading={isFetching}/> : error ? (
     <h1 className='text-red-500 text-center font-bold'>
       {error.toString()}
     </h1>
