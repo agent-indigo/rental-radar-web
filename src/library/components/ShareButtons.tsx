@@ -4,16 +4,20 @@ import {
   ReactElement
 } from 'react'
 import {
-  FacebookShareButton,
-  FacebookIcon,
-  FacebookMessengerShareButton,
-  FacebookMessengerIcon,
-  XShareButton,
-  XIcon,
-  WhatsappShareButton,
-  WhatsappIcon,
+  BlueskyIcon,
+  BlueskyShareButton,
+  EmailIcon,
   EmailShareButton,
-  EmailIcon
+  FacebookIcon,
+  FacebookMessengerIcon,
+  FacebookMessengerShareButton,
+  FacebookShareButton,
+  ThreadsIcon,
+  ThreadsShareButton,
+  WhatsappIcon,
+  WhatsappShareButton,
+  XIcon,
+  XShareButton
 } from 'react-share'
 import ComponentListing from '@/types/ComponentListing'
 const ShareButtons: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
@@ -22,13 +26,32 @@ const ShareButtons: FunctionComponent<ComponentListing> = ({listing}): ReactElem
     title,
     type
   } = listing
+  const hashtags: string = `${type.replace(
+    /\s/g,
+    ''
+  )}ForRent`
   const url: string = `${process.env.NEXT_PUBLIC_DOMAIN}/listings/${id}`
   return (
     <>
+      <BlueskyShareButton
+        url={url}
+        separator=':: '
+      >
+        <BlueskyIcon size={40}/>
+      </BlueskyShareButton>
+      <XShareButton
+        url={url}
+        hashtags={[hashtags]}
+      >
+        <XIcon size={40}/>
+      </XShareButton>
+      <ThreadsShareButton url={url}>
+        <ThreadsIcon size={40}/>
+      </ThreadsShareButton>
       <FacebookShareButton
         url={url}
         title={title}
-        hashtag={`${type?.replace(/\s/g, '')}ForRent`}
+        hashtag={hashtags}
       >
         <FacebookIcon size={40}/>
       </FacebookShareButton>
@@ -45,12 +68,6 @@ const ShareButtons: FunctionComponent<ComponentListing> = ({listing}): ReactElem
       >
         <WhatsappIcon size={40}/>
       </WhatsappShareButton>
-      <XShareButton
-        url={url}
-        hashtags={[`${type?.replace(/\s/g, '')}ForRent`]}
-      >
-        <XIcon size={40}/>
-      </XShareButton>
       <EmailShareButton
         url={url}
         subject={`${title} for rent`}
