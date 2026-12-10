@@ -58,7 +58,7 @@ const ShareButtons: FunctionComponent<ComponentListing> = ({listing}): ReactElem
       <FacebookMessengerShareButton
         url={url}
         title={title}
-        appId={process.env.FACEBOOK_MESSENGER_APP_ID ?? ''}
+        appId={process.env.NEXT_PUBLIC_FACEBOOK_MESSENGER_APP_ID ?? ''}
       >
         <FacebookMessengerIcon size={40}/>
       </FacebookMessengerShareButton>
