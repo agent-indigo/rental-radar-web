@@ -1,12 +1,10 @@
 import {NextConfig} from 'next'
-const domain: string = process.env.VERCEL_URL ?? 'localhost:3000'
-const url: string = `http${domain === 'localhost:3000' ? '' : 's'}://${domain}`
+const isDevMode: boolean = process.env.NODE_ENV === 'development'
+const url: string = `http${isDevMode ? '' : 's'}://${isDevMode ? 'localhost:3000' : process.env.VERCEL_URL}`
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_DOMAIN: url,
-    NEXT_PUBLIC_API_DOMAIN: `${url}/api`,
-    BETTER_AUTH_URL: url,
-    BETTER_AUTH_SECRET: process.env.AUTH_SECRET ?? 'd3v3l0pm3nt53cr3tk3yn0t53cur3@t@11n3v3ru53!npr0duct!0n3v3r!!!'
+    NEXT_PUBLIC_API_DOMAIN: `${url}/api`
   },
   images: {
     remotePatterns: [{

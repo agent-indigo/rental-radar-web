@@ -2,17 +2,17 @@ import {
   randomUUID,
   UUID
 } from 'crypto'
-import {betterAuth} from 'better-auth/minimal'
+import {betterAuth} from 'better-auth'
 import {admin} from 'better-auth/plugins'
 import {nextCookies} from 'better-auth/next-js'
 import {Pool} from 'pg'
 const authentication = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
   advanced: {
     database: {
       generateId: (): UUID => randomUUID()
     }
   },
+  baseURL: process.env.NEXT_PUBLIC_DOMAIN,
   database: new Pool({
     database: process.env.SQL_DB_NAME ?? 'RentalRadar',
     user: process.env.SQL_DB_USER ?? 'postgres',
@@ -25,7 +25,7 @@ const authentication = betterAuth({
     admin(),
     nextCookies()
   ],
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret: process.env.AUTH_SECRET ?? 'd3v3l0pm3nt53cr3tk3yn0t53cur3@t@11n3v3ru53!npr0duct!0n3v3r!!!',
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID ?? '',
