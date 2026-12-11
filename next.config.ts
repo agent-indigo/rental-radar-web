@@ -1,6 +1,5 @@
 import {NextConfig} from 'next'
-const isDevMode: boolean = process.env.NODE_ENV === 'development'
-const url: string = `http${isDevMode ? '' : 's'}://${isDevMode ? 'localhost:3000' : process.env.VERCEL_URL}`
+const url: string = `http${process.env.NODE_ENV === 'development' ? '' : 's'}://${process.env.VERCEL_URL ?? 'localhost:3000'}`
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_DOMAIN: url,

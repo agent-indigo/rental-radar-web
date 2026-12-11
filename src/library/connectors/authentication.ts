@@ -12,7 +12,7 @@ const authentication = betterAuth({
       generateId: (): UUID => randomUUID()
     }
   },
-  baseURL: process.env.NEXT_PUBLIC_DOMAIN,
+  baseURL: `http${process.env.NODE_ENV === 'development' ? '' : 's'}://${process.env.VERCEL_URL ?? 'localhost:3000'}`,
   database: new Pool({
     database: process.env.SQL_DB_NAME ?? 'RentalRadar',
     user: process.env.SQL_DB_USER ?? 'postgres',
