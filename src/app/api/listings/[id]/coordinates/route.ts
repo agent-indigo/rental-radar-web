@@ -1,6 +1,6 @@
-import error404response from '@/httpResponses/error404response'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
+import error404 from '@/responses/error404'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
 import listingSqlModel from '@/models/listingSqlModel'
 import RequestParams from '@/types/RequestParams'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
@@ -20,7 +20,7 @@ export const GET = async ({params}: RequestParams): Promise<NextResponse> => {
       const response = await new Client().geocode({
         params: {
           address: `${street} ${city} ${state} ${zip} USA`,
-          key: process.env.PRIVATE_GOOGLE_MAPS_GEOCODING_API_KEY ?? ''
+          key: process.env.GOOGLE_MAPS_COORDINATION_KEY ?? ''
         }
       })
       const {
@@ -31,11 +31,11 @@ export const GET = async ({params}: RequestParams): Promise<NextResponse> => {
         error_message,
         results
       } = data
-      return status === 200 ? success200response(results[0].geometry.location) : error500response(new Error(error_message))
+      return status === 200 ? success200(results[0].geometry.location) : error500(new Error(error_message))
     } else {
-      return error404response
+      return error404
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }

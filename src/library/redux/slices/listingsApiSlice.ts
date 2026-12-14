@@ -75,9 +75,9 @@ const listingsApiSlice = apiSlice.injectEndpoints({
         'listing'
       ]
     }),
-    geolocateListing: builder.query({
+    getListingCoordinates: builder.query({
       query: (id?: string) => ({
-        url: `/listings/${id}/geolocate`,
+        url: `/listings/${id}/coordinates`,
         method: 'GET'
       }),
       providesTags: [
@@ -118,8 +118,8 @@ export const {
   useGetListingFeaturedStatusQuery,
   useLazyGetListingFeaturedStatusQuery,
   useEditListingMutation,
-  useGeolocateListingQuery,
-  useLazyGeolocateListingQuery,
+  useGetListingCoordinatesQuery,
+  useLazyGetListingCoordinatesQuery,
   useBookmarkListingMutation,
   useDeleteBookmarkMutation
 } = listingsApiSlice

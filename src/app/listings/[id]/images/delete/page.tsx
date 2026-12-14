@@ -15,6 +15,7 @@ import listingSqlModel from '@/models/listingSqlModel'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import Listing from '@/types/Listing'
+import imageIdSqlModel from '@/models/imageIdSqlModel'
 export const metadata: Metadata = {
   title: 'Delete Images'
 }
@@ -41,6 +42,11 @@ const DeleteImagesPage: FunctionComponent<any> = async ({params}): Promise<React
             listingId
           }
         }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
+        imageIds: await imageIdSqlModel.findAll({
+          where: {
+            listingId
+          }
+        }).then((imageIds): string[] => imageIds.map((imageId): string => imageId.getDataValue('imageId'))),
         imageUrls: await imageUrlSqlModel.findAll({
           where: {
             listingId

@@ -40,7 +40,10 @@ const ErrorPage: FunctionComponent<ErrorPageProps> = ({
             )}
             <div className='pb-1'>
               <button
-                onClick={(): void => reset()}
+                onClick={(event): void => {
+                  event.preventDefault()
+                  reset()
+                }}
                 className='bg-yellow-500 hover:bg-yellow-600 font-bold py-4 px-6 rounded'
               >
                 Retry

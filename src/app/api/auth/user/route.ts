@@ -1,7 +1,7 @@
 import authentication from '@/connectors/authentication'
-import error401response from '@/httpResponses/error401response'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
+import error401 from '@/responses/error401'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
 import inquirySqlModel from '@/models/inquirySqlModel'
 import {
   NextRequest,
@@ -17,7 +17,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
         id: recipientId,
         image: imageUrl
       } = session.user
-      return success200response({
+      return success200({
         imageUrl,
         unreadInquiriesCount: await inquirySqlModel.count({
           where: {
@@ -27,9 +27,9 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
         })
       })
     } else {
-      return error401response
+      return error401
     }
   } catch (error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }

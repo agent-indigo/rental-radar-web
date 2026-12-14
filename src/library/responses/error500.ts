@@ -1,5 +1,5 @@
 import {NextResponse} from 'next/server'
-const error500response = (error: Error): NextResponse => {
+const error500 = (error: Error): NextResponse => {
   const {
     message,
     stack
@@ -13,4 +13,4 @@ const error500response = (error: Error): NextResponse => {
     }
   )
 }
-export default error500response
+export default error500

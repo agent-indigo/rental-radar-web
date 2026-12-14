@@ -25,11 +25,11 @@ const authentication = betterAuth({
     admin(),
     nextCookies()
   ],
-  secret: process.env.AUTH_SECRET ?? 'd3v3l0pm3nt53cr3tk3yn0t53cur3@t@11n3v3ru53!npr0duct!0n3v3r!!!',
+  secret: process.env.BETTER_AUTH_SECRET ?? 'd3v310pm3nt@uth3nt!c@t!0n53cr3tn0t53cur3@@11n3v3ru53!npr0duct!0n3v3r!!!',
   socialProviders: {
     google: {
-      clientId: process.env.GOOGLE_CLIENT_ID ?? '',
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? ''
+      clientId: process.env.GOOGLE_AUTH_CLIENT_ID ?? '',
+      clientSecret: process.env.GOOGLE_AUTH_SECRET ?? ''
     }
   }
 })

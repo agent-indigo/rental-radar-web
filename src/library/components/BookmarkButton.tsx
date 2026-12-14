@@ -16,7 +16,10 @@ const BookmarkButton: FunctionComponent<ListingActionProps> = ({
   listing,
   userId
 }): ReactElement => {
-  const {id} = listing
+  const {
+    id,
+    ownerId
+  } = listing
   const {
     data,
     error,
@@ -31,7 +34,7 @@ const BookmarkButton: FunctionComponent<ListingActionProps> = ({
     <h1 className='text-red-500 text-center font-bold'>
       {error.toString()}
     </h1>
-  ) : userId === listing.ownerId ? (
+  ) : userId === ownerId ? (
     <p>
       This is one of your listings.
     </p>

@@ -1,9 +1,9 @@
 import authentication from '@/connectors/authentication'
-import error400response from '@/httpResponses/error400response'
-import error401response from '@/httpResponses/error401response'
-import error404response from '@/httpResponses/error404response'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
+import error400 from '@/responses/error400'
+import error401 from '@/responses/error401'
+import error404 from '@/responses/error404'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
 import inquirySqlModel from '@/models/inquirySqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
 import Inquiry from '@/types/Inquiry'
@@ -43,23 +43,23 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
             '/inquiries',
             'page'
           )
-          return success200response({
+          return success200({
             ...inquiry.toJSON(),
             senderName,
             senderEmail,
             listingTitle: listing.getDataValue('title')
           })
         } else {
-          return error404response
+          return error404
         }
       } else {
-        return error400response('send yourself an inquiry on your own listing')
+        return error400('send yourself an inquiry on your own listing')
       }
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }
 export const GET = async (request: NextRequest): Promise<NextResponse> => {
@@ -69,7 +69,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
     })
     if (session) {
       await connectToSqlDb()
-      return success200response(await inquirySqlModel.findAll({
+      return success200(await inquirySqlModel.findAll({
         where: {
           recipientId: session.user.id
         },
@@ -98,9 +98,9 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
         }
       }))))
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }

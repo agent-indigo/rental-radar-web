@@ -1,8 +1,8 @@
 import authentication from '@/connectors/authentication'
 import cloudinary from '@/connectors/cloudinary'
-import error401response from '@/httpResponses/error401response'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
+import error401 from '@/responses/error401'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageIdSqlModel from '@/models/imageIdSqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
@@ -85,7 +85,7 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
         '/',
         'layout'
       )
-      return success200response({
+      return success200({
         ...listing.toJSON(),
         amenities,
         imageUrls,
@@ -93,17 +93,17 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
         ownerEmail
       })
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }
 export const GET = async (request: NextRequest): Promise<NextResponse> => {
   try {
     const page = new URL(request.url).searchParams.get('page') ?? '1'
     await connectToSqlDb()
-    return success200response(await listingSqlModel.findAll({
+    return success200(await listingSqlModel.findAll({
       offset: (parseInt(page) - 1) * 6,
       limit: 6
     }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
@@ -134,6 +134,6 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
       }
     }))))
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }

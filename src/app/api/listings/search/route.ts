@@ -1,6 +1,6 @@
 import authentication from '@/connectors/authentication'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
@@ -16,7 +16,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
     const keywords = searchParams.get('keywords')?.trim() ?? ''
     const type = searchParams.get('type') ?? 'All'
     const page = searchParams.get('page') ?? '1'
-    return success200response(await listingSqlModel.findAll({
+    return success200(await listingSqlModel.findAll({
       where: {
         type, [
           Op.or
@@ -68,6 +68,6 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
       }
     }))))
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }

@@ -12,14 +12,13 @@ import {
 import {LatLngLiteral} from '@googlemaps/google-maps-services-js'
 import Spinner from '@/components/Spinner'
 import ComponentListing from '@/types/ComponentListing'
-import {useGeolocateListingQuery} from '@/redux/slices/listingsApiSlice'
+import {useGetListingCoordinatesQuery} from '@/redux/slices/listingsApiSlice'
 const ListingMap: FunctionComponent<ComponentListing> = ({listing}): ReactElement => {
-  const {id} = listing
   const {
     data,
     isFetching,
     error
-  } = useGeolocateListingQuery(id)
+  } = useGetListingCoordinatesQuery(listing.id)
   if (error) toast.error(error.toString())
   const {
     lat,
@@ -30,7 +29,7 @@ const ListingMap: FunctionComponent<ComponentListing> = ({listing}): ReactElemen
       Error geolocating property.
     </h1>
   ) : (
-    <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_JS_API_KEY ?? ''}>
+    <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_DISPLAY_KEY ?? ''}>
       <GoogleMap
         mapContainerStyle={{
           width: '100%',

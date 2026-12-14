@@ -1,8 +1,8 @@
 import authentication from '@/connectors/authentication'
-import error401response from '@/httpResponses/error401response'
-import error404response from '@/httpResponses/error404response'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
+import error401 from '@/responses/error401'
+import error404 from '@/responses/error404'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import bookmarkSqlModel from '@/models/bookmarkSqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
@@ -23,15 +23,15 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       const {listingId}: Bookmark = await request.json()
       await connectToSqlDb()
       const listing = await listingSqlModel.findByPk(listingId)
-      return listing ? success200response(await bookmarkSqlModel.create({
+      return listing ? success200(await bookmarkSqlModel.create({
         userId: session.user.id,
         listingId
-      }).then((bookmark): Bookmark => bookmark.toJSON())) : error404response
+      }).then((bookmark): Bookmark => bookmark.toJSON())) : error404
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }
 export const GET = async (request: NextRequest): Promise<NextResponse> => {
@@ -41,7 +41,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
     })
     if (session) {
       await connectToSqlDb()
-      return success200response(await bookmarkSqlModel.findAll({
+      return success200(await bookmarkSqlModel.findAll({
         where: {
           userId: session.user.id
         }
@@ -74,9 +74,9 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
         }
       }))))
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }

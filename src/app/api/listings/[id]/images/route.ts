@@ -1,9 +1,9 @@
 import authentication from '@/connectors/authentication'
 import cloudinary from '@/connectors/cloudinary'
-import error401response from '@/httpResponses/error401response'
-import error404response from '@/httpResponses/error404response'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
+import error401 from '@/responses/error401'
+import error404 from '@/responses/error404'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
 import amenitySqlModel from '@/models/amenitySqlModel'
 import imageIdSqlModel from '@/models/imageIdSqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
@@ -63,7 +63,7 @@ export const POST = async (
             '/',
             'layout'
           )
-          return success200response({
+          return success200({
             ...listing.toJSON(),
             ownerName,
             ownerEmail,
@@ -79,15 +79,15 @@ export const POST = async (
             }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
           })
         } else {
-          return error401response
+          return error401
         }
       } else {
-        return error404response
+        return error404
       }
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }

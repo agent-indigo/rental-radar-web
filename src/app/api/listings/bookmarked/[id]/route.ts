@@ -1,9 +1,9 @@
 import authentication from '@/connectors/authentication'
-import error401response from '@/httpResponses/error401response'
-import error404response from '@/httpResponses/error404response'
-import error500response from '@/httpResponses/error500response'
-import success200response from '@/httpResponses/success200response'
-import success204response from '@/httpResponses/success204response'
+import error401 from '@/responses/error401'
+import error404 from '@/responses/error404'
+import error500 from '@/responses/error500'
+import success200 from '@/responses/success200'
+import success204 from '@/responses/success204'
 import bookmarkSqlModel from '@/models/bookmarkSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
 import RequestParams from '@/types/RequestParams'
@@ -32,18 +32,18 @@ export const DELETE = async (
         const listing = await listingSqlModel.findByPk(bookmark.getDataValue('listingId'))
         if (listing) {
           await bookmark.destroy()
-          return success204response
+          return success204
         } else {
-          return error404response
+          return error404
         }
       } else {
-        return error404response
+        return error404
       }
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }
 export const GET = async (
@@ -64,14 +64,14 @@ export const GET = async (
       })
       if (bookmark) {
         const listing = await listingSqlModel.findByPk(bookmark.getDataValue('listingId'))
-        return listing ? success200response(bookmark.toJSON()) : error404response
+        return listing ? success200(bookmark.toJSON()) : error404
       } else {
-        return error404response
+        return error404
       }
     } else {
-      return error401response
+      return error401
     }
   } catch(error: any) {
-    return error500response(error)
+    return error500(error)
   }
 }
