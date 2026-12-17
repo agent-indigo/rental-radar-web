@@ -2,14 +2,14 @@ import error404 from '@/responses/error404'
 import error500 from '@/responses/error500'
 import success200 from '@/responses/success200'
 import listingSqlModel from '@/models/listingSqlModel'
-import RequestParams from '@/types/RequestParams'
+import UrlVars from '@/types/UrlVars'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
 import {Client} from '@googlemaps/google-maps-services-js'
 import {NextResponse} from 'next/server'
-export const GET = async ({params}: RequestParams): Promise<NextResponse> => {
+export const GET = async ({urlVars}: UrlVars): Promise<NextResponse> => {
   try {
     await connectToSqlDb()
-    const listing = await listingSqlModel.findByPk((await params).id)
+    const listing = await listingSqlModel.findByPk((await urlVars).id)
     if (listing) {
       const {
         street,

@@ -1,11 +1,12 @@
 import authentication from '@/connectors/authentication'
+import {NextMiddlewareResult} from 'next/dist/server/web/types'
 import {
   NextProxy,
   NextRequest,
   NextResponse,
   ProxyConfig
 } from 'next/server'
-export const proxy: NextProxy = async (request: NextRequest): Promise<NextResponse> => await authentication.api.getSession({
+export const proxy: NextProxy = async (request: NextRequest): Promise<NextMiddlewareResult> => await authentication.api.getSession({
   headers: request.headers
 }) ? NextResponse.next() : NextResponse.redirect(new URL(
   '/',

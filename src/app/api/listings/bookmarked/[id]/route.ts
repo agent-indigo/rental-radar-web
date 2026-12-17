@@ -6,7 +6,7 @@ import success200 from '@/responses/success200'
 import success204 from '@/responses/success204'
 import bookmarkSqlModel from '@/models/bookmarkSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
-import RequestParams from '@/types/RequestParams'
+import UrlVars from '@/types/UrlVars'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
 import {
   NextRequest,
@@ -14,7 +14,7 @@ import {
 } from 'next/server'
 export const DELETE = async (
   request: NextRequest,
-  {params}: RequestParams
+  {params}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
@@ -48,7 +48,7 @@ export const DELETE = async (
 }
 export const GET = async (
   request: NextRequest,
-  {params}: RequestParams
+  {params}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({

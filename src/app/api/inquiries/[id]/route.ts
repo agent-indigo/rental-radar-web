@@ -6,7 +6,7 @@ import success200 from '@/responses/success200'
 import success204 from '@/responses/success204'
 import inquirySqlModel from '@/models/inquirySqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
-import RequestParams from '@/types/RequestParams'
+import UrlVars from '@/types/UrlVars'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
 import {revalidatePath} from 'next/cache'
 import {
@@ -15,14 +15,14 @@ import {
 } from 'next/server'
 export const PATCH = async (
   request: NextRequest,
-  {params}: RequestParams
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
       headers: request.headers
     })
     if (session) {
-      const {id: inquiryId} = await params
+      const {id: inquiryId} = await urlVars
       await connectToSqlDb()
       const inquiry = await inquirySqlModel.findByPk(inquiryId)
       if (inquiry) {
@@ -72,14 +72,14 @@ export const PATCH = async (
 }
 export const DELETE = async (
   request: NextRequest,
-  {params}: RequestParams
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
       headers: request.headers
     })
     if (session) {
-      const {id: inquiryID} = await params
+      const {id: inquiryID} = await urlVars
       const inquiry = await inquirySqlModel.findByPk(inquiryID)
       if (inquiry) {
         const listing = await listingSqlModel.findByPk(inquiry.getDataValue('listingId'))

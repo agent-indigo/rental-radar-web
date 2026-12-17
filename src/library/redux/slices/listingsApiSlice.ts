@@ -1,6 +1,5 @@
 import apiSlice from '@/redux/slices/apiSlice'
-import DeleteImageParams from '@/types/DeleteImageParams'
-import PatchParams from '@/types/PatchParams'
+import Mutation from '@/types/Mutation'
 const listingsApiSlice = apiSlice.injectEndpoints({
   endpoints: builder => ({
     submitListing: builder.mutation({
@@ -14,7 +13,7 @@ const listingsApiSlice = apiSlice.injectEndpoints({
       query: ({
         id,
         body
-      }: PatchParams) => ({
+      }: Mutation) => ({
         url: `/listings/${id}/images`,
         method: 'POST',
         body
@@ -24,7 +23,7 @@ const listingsApiSlice = apiSlice.injectEndpoints({
       query: ({
         id,
         imageId
-      }: DeleteImageParams) => ({
+      }: Mutation) => ({
         url: `/listings/${id}/images/${imageId}`,
         method: 'DELETE'
       })
@@ -66,7 +65,7 @@ const listingsApiSlice = apiSlice.injectEndpoints({
       query: ({
         id,
         body
-      }: PatchParams) => ({
+      }: Mutation) => ({
         url: `/listings/${id},
         method: 'PATCH`,
         body

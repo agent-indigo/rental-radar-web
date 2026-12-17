@@ -12,7 +12,7 @@ import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
 import Amenity from '@/types/Amenity'
 import Listing from '@/types/Listing'
-import RequestParams from '@/types/RequestParams'
+import UrlVars from '@/types/UrlVars'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
 import {revalidatePath} from 'next/cache'
 import {
@@ -21,14 +21,14 @@ import {
 } from 'next/server'
 export const DELETE = async (
   request: NextRequest,
-  {params}: RequestParams
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
       headers: request.headers
     })
     if (session) {
-      const {id: listingId} = await params
+      const {id: listingId} = await urlVars
       await connectToSqlDb()
       const listing = await listingSqlModel.findByPk(listingId)
       if (listing) {
@@ -60,14 +60,14 @@ export const DELETE = async (
 }
 export const PATCH = async (
   request: NextRequest,
-  {params}: RequestParams
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
       headers: request.headers
     })
     if (session) {
-      const {id: listingId} = await params
+      const {id: listingId} = await urlVars
       await connectToSqlDb()
       const listing = await listingSqlModel.findByPk(listingId)
       if (listingId && listing) {
@@ -169,10 +169,10 @@ export const PATCH = async (
 }
 export const GET = async (
   request: NextRequest,
-  {params}: RequestParams
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
-    const {id: listingId} = await params
+    const {id: listingId} = await urlVars
     await connectToSqlDb()
     const listing = await listingSqlModel.findByPk(listingId)
     if (listing) {

@@ -8,7 +8,7 @@ import amenitySqlModel from '@/models/amenitySqlModel'
 import imageIdSqlModel from '@/models/imageIdSqlModel'
 import imageUrlSqlModel from '@/models/imageUrlSqlModel'
 import listingSqlModel from '@/models/listingSqlModel'
-import RequestParams from '@/types/RequestParams'
+import UrlVars from '@/types/UrlVars'
 import connectToSqlDb from '@/utilities/connectToSqlDb'
 import {revalidatePath} from 'next/cache'
 import {
@@ -17,14 +17,14 @@ import {
 } from 'next/server'
 export const POST = async (
   request: NextRequest,
-  {params}: RequestParams
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
       headers: request.headers
     })
     if (session) {
-      const {id: listingId} = await params
+      const {id: listingId} = await urlVars
       await connectToSqlDb()
       const listing = await listingSqlModel.findByPk(listingId)
       if (listingId && listing) {
