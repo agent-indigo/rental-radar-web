@@ -103,36 +103,39 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
   try {
     const page = new URL(request.url).searchParams.get('page') ?? '1'
     await connectToSqlDb()
-    return success200(await listingSqlModel.findAll({
-      offset: (parseInt(page) - 1) * 6,
-      limit: 6
-    }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
-      const listingId = listing.getDataValue('id')
-      const {
-        name: ownerName,
-        email: ownerEmail
-      } = await authentication.api.getUser({
-        query: {
-          id: listing.getDataValue('ownerId')
-        },
-        headers: request.headers
-      })
-      return {
-        ...listing.toJSON(),
-        ownerName,
-        ownerEmail,
-        amenities: await amenitySqlModel.findAll({
-          where: {
-            listingId
-          }
-        }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
-        imageUrls: await imageUrlSqlModel.findAll({
-          where: {
-            listingId
-          }
-        }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
-      }
-    }))))
+    return success200({
+      listings: await listingSqlModel.findAll({
+        offset: (parseInt(page) - 1) * 6,
+        limit: 6
+      }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
+        const listingId = listing.getDataValue('id')
+        const {
+          name: ownerName,
+          email: ownerEmail
+        } = await authentication.api.getUser({
+          query: {
+            id: listing.getDataValue('ownerId')
+          },
+          headers: request.headers
+        })
+        return {
+          ...listing.toJSON(),
+          ownerName,
+          ownerEmail,
+          amenities: await amenitySqlModel.findAll({
+            where: {
+              listingId
+            }
+          }).then((amenities): string[] => amenities.map((amenity): string => amenity.getDataValue('amenity'))),
+          imageUrls: await imageUrlSqlModel.findAll({
+            where: {
+              listingId
+            }
+          }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
+        }
+      }))),
+      total: await listingSqlModel.count()
+    })
   } catch(error: any) {
     return error500(error)
   }

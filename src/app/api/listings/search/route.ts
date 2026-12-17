@@ -16,7 +16,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
     const keywords = searchParams.get('keywords')?.trim() ?? ''
     const type = searchParams.get('type') ?? 'All'
     const page = searchParams.get('page') ?? '1'
-    return success200(await listingSqlModel.findAll({
+    const listings = await listingSqlModel.findAll({
       where: {
         type, [
           Op.or
@@ -66,7 +66,11 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
           }
         }).then((imageUrls): string[] => imageUrls.map((imageUrl): string => imageUrl.getDataValue('imageUrl')))
       }
-    }))))
+    })))
+    return success200({
+      listings,
+      total: listings.length
+    })
   } catch(error: any) {
     return error500(error)
   }
