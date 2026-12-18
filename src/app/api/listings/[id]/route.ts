@@ -32,8 +32,7 @@ export const DELETE = async (
       await connectToSqlDb()
       const listing = await listingSqlModel.findByPk(listingId)
       if (listing) {
-        const {id: userId} = session.user
-        if (listing.getDataValue('ownerId') === userId) {
+        if (listing.getDataValue('ownerId') === session.user.id) {
           await imageIdSqlModel.findAll({
             where: {
               listingId
@@ -63,16 +62,16 @@ export const PATCH = async (
   {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
+    const {headers} = request
     const session = await authentication.api.getSession({
-      headers: request.headers
+      headers
     })
     if (session) {
       const {id: listingId} = await urlVars
       await connectToSqlDb()
       const listing = await listingSqlModel.findByPk(listingId)
       if (listingId && listing) {
-        const {id: userId} = session.user
-        if (listing.getDataValue('ownerId') === userId) {
+        if (listing.getDataValue('ownerId') === session.user.id) {
           const {
             title,
             type,
@@ -112,7 +111,7 @@ export const PATCH = async (
             query: {
               id: listing.getDataValue('ownerId')
             },
-            headers: request.headers
+            headers
           })
           await listing.sequelize.transaction(async (transaction): Promise<void> => {
             await listing.update(

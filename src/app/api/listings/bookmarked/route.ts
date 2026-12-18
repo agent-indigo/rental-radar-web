@@ -36,8 +36,9 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
 }
 export const GET = async (request: NextRequest): Promise<NextResponse> => {
   try {
+    const {headers} = request
     const session = await authentication.api.getSession({
-      headers: request.headers
+      headers
     })
     if (session) {
       await connectToSqlDb()
@@ -55,7 +56,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
           query: {
             id: listing!.getDataValue('ownerId')
           },
-          headers: request.headers
+          headers
         })
         return {
           ...listing!.toJSON(),

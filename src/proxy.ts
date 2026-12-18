@@ -6,12 +6,18 @@ import {
   NextResponse,
   ProxyConfig
 } from 'next/server'
-export const proxy: NextProxy = async (request: NextRequest): Promise<NextMiddlewareResult> => await authentication.api.getSession({
-  headers: request.headers
-}) ? NextResponse.next() : NextResponse.redirect(new URL(
-  '/',
-  request.url
-))
+export const proxy: NextProxy = async (request: NextRequest): Promise<NextMiddlewareResult> => {
+  const {
+    headers,
+    url
+  } = request
+  return await authentication.api.getSession({
+    headers
+  }) ? NextResponse.next() : NextResponse.redirect(new URL(
+    '/',
+    url
+  ))
+}
 export const config: ProxyConfig = {
   matcher: [
     '/inquiries',

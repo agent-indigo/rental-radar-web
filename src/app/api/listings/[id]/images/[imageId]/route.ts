@@ -46,7 +46,6 @@ export const DELETE = async (
           }))))
           await imageIdSqlModel.destroy({
             where: {
-              listingId,
               imageId
             }
           })

@@ -14,7 +14,7 @@ import {
 } from 'next/server'
 export const DELETE = async (
   request: NextRequest,
-  {params}: UrlVars
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
@@ -25,7 +25,7 @@ export const DELETE = async (
       const bookmark = await bookmarkSqlModel.findOne({
         where: {
           userId: session.user.id,
-          listingId: (await params).id
+          listingId: (await urlVars).id
         }
       })
       if (bookmark) {
@@ -48,7 +48,7 @@ export const DELETE = async (
 }
 export const GET = async (
   request: NextRequest,
-  {params}: UrlVars
+  {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
     const session = await authentication.api.getSession({
@@ -59,7 +59,7 @@ export const GET = async (
       const bookmark = await bookmarkSqlModel.findOne({
         where: {
           userId: session.user.id,
-          listingId: (await params).id
+          listingId: (await urlVars).id
         }
       })
       if (bookmark) {

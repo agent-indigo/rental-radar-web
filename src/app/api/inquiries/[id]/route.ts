@@ -18,18 +18,17 @@ export const PATCH = async (
   {urlVars}: UrlVars
 ): Promise<NextResponse> => {
   try {
+    const {headers} = request
     const session = await authentication.api.getSession({
-      headers: request.headers
+      headers
     })
     if (session) {
-      const {id: inquiryId} = await urlVars
       await connectToSqlDb()
-      const inquiry = await inquirySqlModel.findByPk(inquiryId)
+      const inquiry = await inquirySqlModel.findByPk((await urlVars).id)
       if (inquiry) {
         const listing = await listingSqlModel.findByPk(inquiry.getDataValue('listingId'))
         if (listing) {
-          const {id: userId} = session.user
-          if (inquiry.getDataValue('recipientId') === userId) {
+          if (inquiry.getDataValue('recipientId') === session.user.id) {
             const {
               name: senderName,
               email: senderEmail
@@ -37,7 +36,7 @@ export const PATCH = async (
               query: {
                 id: inquiry.getDataValue('senderId')
               },
-              headers: request.headers
+              headers
             })
             inquiry.setDataValue(
               'isRead',
@@ -79,13 +78,11 @@ export const DELETE = async (
       headers: request.headers
     })
     if (session) {
-      const {id: inquiryID} = await urlVars
-      const inquiry = await inquirySqlModel.findByPk(inquiryID)
+      const inquiry = await inquirySqlModel.findByPk((await urlVars).id)
       if (inquiry) {
         const listing = await listingSqlModel.findByPk(inquiry.getDataValue('listingId'))
         if (listing) {
-          const {id: userId} = session.user
-          if (inquiry.getDataValue('recipientId') === userId) {
+          if (inquiry.getDataValue('recipientId') === session.user.id) {
             await inquiry.destroy()
             revalidatePath(
               '/',

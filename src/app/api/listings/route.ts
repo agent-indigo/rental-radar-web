@@ -101,11 +101,10 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
 }
 export const GET = async (request: NextRequest): Promise<NextResponse> => {
   try {
-    const page = new URL(request.url).searchParams.get('page') ?? '1'
     await connectToSqlDb()
     return success200({
       listings: await listingSqlModel.findAll({
-        offset: (parseInt(page) - 1) * 6,
+        offset: (parseInt(new URL(request.url).searchParams.get('page') ?? '1') - 1) * 6,
         limit: 6
       }).then((listings): Promise<Listing[]> => Promise.all(listings.map(async (listing): Promise<Listing> => {
         const listingId = listing.getDataValue('id')
